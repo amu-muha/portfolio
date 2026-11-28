@@ -11,7 +11,7 @@ export function FooterSection() {
 
   return (
     <footer className="border-t border-[#1E3237] bg-[#0B1315] pt-16 pb-12 text-[#94A8AB]">
-      <div className="max-w-5xl mx-auto px-6 space-y-12">
+      <div className="w-full px-6 sm:px-10 lg:px-16 space-y-12">
         {/* 3-Column Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Column 1: Identity & Bio (5 cols) */}
