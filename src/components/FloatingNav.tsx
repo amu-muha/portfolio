@@ -43,8 +43,8 @@ export function FloatingNav() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center p-4 md:p-6 pointer-events-none">
-      <div className="w-full max-w-5xl flex items-center justify-between pointer-events-auto">
+    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center p-4 md:p-6 lg:px-16 pointer-events-none">
+      <div className="w-full flex items-center justify-between pointer-events-auto">
         {/* Left: Monogram Logo */}
         <a
           href="#hero"
