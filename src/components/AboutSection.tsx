@@ -9,7 +9,7 @@ export function AboutSection() {
 
   return (
     <section id="about" className="py-20 md:py-28 relative">
-      <div className="max-w-5xl mx-auto px-6 space-y-12">
+      <div className="w-full px-6 sm:px-10 lg:px-16 space-y-12">
         {/* Section Header */}
         <div className="space-y-3">
           <div className="text-xs font-mono font-bold tracking-widest text-amber-bright uppercase">
