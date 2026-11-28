@@ -53,7 +53,7 @@ export function HeroSection() {
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-mint/10 rounded-full blur-[128px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-amber/10 rounded-full blur-[128px] pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-5xl px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column (7 cols) */}
         <div className="lg:col-span-7 space-y-6 text-left">
           {/* Status Pill */}
@@ -143,7 +143,7 @@ export function HeroSection() {
 
         {/* Right Column (5 cols) - Sleek Systems Frame Graphic */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-sm aspect-[4/5] rounded-3xl bg-[#111D20] border border-[#1E3237] p-4 shadow-2xl flex flex-col justify-between overflow-hidden group">
+          <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl bg-[#111D20] border border-[#1E3237] p-4 shadow-2xl flex flex-col justify-between overflow-hidden group">
             {/* Top Bar with Status Indicators */}
             <div className="flex items-center justify-between border-b border-[#1E3237] pb-3">
               <div className="flex items-center space-x-1.5">
