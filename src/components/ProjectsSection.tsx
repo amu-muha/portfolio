@@ -18,7 +18,7 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="py-20 md:py-28 relative">
-      <div className="max-w-5xl mx-auto px-6 space-y-8">
+      <div className="w-full px-6 sm:px-10 lg:px-16 space-y-8">
         {/* Section Header with Left/Right Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-3">
