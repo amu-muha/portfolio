@@ -148,70 +148,219 @@ export function About() {
   );
 }
 
+const skillMeta: Record<string, { icon: string; accent: string; hover: string; desc: string }> = {
+  languages: {
+    icon: 'code_blocks',
+    accent: 'text-primary-container',
+    hover: 'hover:text-primary-container',
+    desc: 'Languages I use for backend, systems, and application work.',
+  },
+  backend: {
+    icon: 'cloud_sync',
+    accent: 'text-primary',
+    hover: 'hover:text-primary',
+    desc: 'Web frameworks, REST APIs, and cross-platform application tooling.',
+  },
+  databases: {
+    icon: 'database',
+    accent: 'text-tertiary',
+    hover: 'hover:text-tertiary',
+    desc: 'Relational databases, spatial indexing, caching, and offline storage.',
+  },
+  security: {
+    icon: 'shield',
+    accent: 'text-secondary',
+    hover: 'hover:text-secondary',
+    desc: 'Security tooling, intrusion detection, containers, and Linux administration.',
+  },
+};
+
 export function Skills() {
   const s = D.skills;
   return (
-    <section id="skills" className={`${wrap} py-24`}>
-      <Label t={s.badge} />
-      <Title t={s.title} sub={s.subtitle} />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-        {s.categories.map((c) => (
-          <div key={c.id} className="bg-surface-container-lowest border border-outline-variant/40 rounded p-6">
-            <h3 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">{c.label}</h3>
-            <div className="flex flex-wrap gap-2 mt-4">{c.skills.map((k) => <span key={k.name} className={chip}>{k.name}</span>)}</div>
+    <section id="skills" className="w-full py-24 bg-surface">
+      <div className={wrap}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+          <div>
+            <Label t={s.badge} />
+            <Title t={s.title} sub={s.subtitle} />
           </div>
-        ))}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {s.categories.map((c) => {
+            const meta = skillMeta[c.id] ?? skillMeta.languages;
+            return (
+              <div key={c.id} className="border-t border-outline-variant/30 pt-6 flex flex-col justify-between">
+                <div>
+                  <div className={`w-10 h-10 flex items-center ${meta.accent} mb-3`}>
+                    <span className="material-symbols-outlined text-[24px]">{meta.icon}</span>
+                  </div>
+                  <h3 className="font-headline-sm text-headline-sm text-inverse-surface font-semibold">{c.label}</h3>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">{meta.desc}</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-6 font-label-code text-label-code text-inverse-surface">
+                  {c.skills.map((k, idx) => (
+                    <span key={k.name} className={`py-1 ${meta.hover} transition-colors`}>
+                      {k.name}
+                      {idx < c.skills.length - 1 ? ' ·' : ''}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
 export function Projects() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(1);
+  const total = D.projects.length;
+
+  const scrollBySlide = (dir: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const first = track.querySelector<HTMLElement>('.project-slide');
+    const step = (first ? first.offsetWidth : 680) + 32;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const first = track.querySelector<HTMLElement>('.project-slide');
+    const width = first ? first.offsetWidth : 1;
+    const idx = Math.min(Math.round(track.scrollLeft / width) + 1, total);
+    setCurrent(idx);
+  };
+
   return (
-    <section id="projects" className="w-full bg-surface-container-lowest py-24">
+    <section id="projects" className="w-full py-24 bg-surface-container-lowest">
       <div className={wrap}>
-        <Label t="PROJECTS" />
-        <Title t="Selected Work" sub="Each project includes the architecture and the trade-offs behind my decisions." />
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
+          <div>
+            <Label t="PROJECTS" />
+            <Title
+              t="Selected Projects"
+              sub="Each project includes the architecture and the trade-offs behind my decisions."
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-label-code text-label-code text-on-surface-variant mr-2">
+              {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollBySlide(-1)}
+              aria-label="Previous project"
+              className="w-10 h-10 rounded bg-surface-container-low text-inverse-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors"
+            >
+              <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollBySlide(1)}
+              aria-label="Next project"
+              className="w-10 h-10 rounded bg-surface-container-low text-inverse-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors"
+            >
+              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex gap-8 overflow-x-auto scroll-smooth pb-8 snap-x snap-mandatory focus:outline-none"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {D.projects.map((p) => (
-            <article key={p.index} className="bg-surface border border-outline-variant/40 rounded p-8 flex flex-col">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{p.index} // {p.category}</span>
-                <span className="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-code text-label-code">{p.status}</span>
-              </div>
-              <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-4">{p.title}</h3>
-              <p className="font-label-technical text-label-technical text-primary mt-1">{p.subtitle}</p>
-              <p className="font-body-md text-body-md text-on-surface-variant mt-4">{p.summary}</p>
-              <ul className="list-disc pl-5 mt-4 space-y-1.5 font-body-sm text-body-sm text-on-surface-variant">
-                {p.highlights.slice(0, 3).map((h) => <li key={h}>{h}</li>)}
-              </ul>
-              <div className="flex flex-wrap gap-2 mt-5">{p.stack.map((t) => <span key={t} className={chip}>{t}</span>)}</div>
-              <details className="mt-6">
-                <summary className="cursor-pointer font-label-technical text-label-technical uppercase tracking-wider text-primary">Architecture &amp; trade-offs</summary>
-                <div className="mt-4 space-y-4 font-body-sm text-body-sm text-on-surface-variant">
-                  <p>{p.architecture.deepDive}</p>
-                  <ul className="space-y-1">{p.architecture.nodes.map((n) => <li key={n.id}><b className="text-on-surface">{n.label}</b>: {n.role}</li>)}</ul>
-                  {p.architecture.tradeOffs.map((t) => (
-                    <div key={t.decision} className="bg-surface-container-low rounded p-4">
-                      <p className="font-semibold text-on-surface">{t.decision}</p>
-                      <p className="mt-1">{t.rationale}</p>
-                      <p className="mt-1 italic">Trade-off: {t.compromise}</p>
-                    </div>
-                  ))}
-                  {p.architecture.benchmarks && (
-                    <div className="grid grid-cols-3 gap-3">
-                      {p.architecture.benchmarks.map((b) => (
-                        <div key={b.label} className="bg-surface-container-low rounded p-3">
-                          <span className="block font-label-code text-label-code uppercase">{b.label}</span>
-                          <span className="block font-semibold text-primary mt-1">{b.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+            <article
+              key={p.index}
+              className="project-slide w-[92vw] sm:w-[80vw] lg:w-[680px] shrink-0 snap-start border-t border-outline-variant/30 pt-6 pb-4 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20 gap-3">
+                  <span className="font-label-code text-sm font-bold text-primary">
+                    PROJECT {p.index} · {p.category}
+                  </span>
+                  <span className="font-label-code text-label-code text-on-surface-variant uppercase">
+                    {p.status}
+                  </span>
                 </div>
-              </details>
-              <div className="mt-auto pt-6">
-                <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnB}><Github size={18} /> Source Code</a>
+                <h3 className="font-headline-md text-headline-md text-inverse-surface tracking-tight mt-4">{p.title}</h3>
+                <p className="font-label-technical text-label-technical text-primary mt-1">{p.subtitle}</p>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-3">{p.summary}</p>
+                <ul className="list-disc pl-5 mt-4 space-y-1.5 font-body-sm text-body-sm text-on-surface-variant">
+                  {p.highlights.slice(0, 3).map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2 mt-4 font-label-code text-[12px] text-inverse-surface">
+                  {p.stack.map((t, idx) => (
+                    <span key={t} className={idx === p.stack.length - 1 ? 'text-primary font-medium' : 'text-inverse-surface'}>
+                      {t}
+                      {idx < p.stack.length - 1 ? ' ·' : ''}
+                    </span>
+                  ))}
+                </div>
+                <details className="mt-6">
+                  <summary className="cursor-pointer font-label-technical text-label-technical uppercase tracking-wider text-primary">
+                    Architecture &amp; trade-offs
+                  </summary>
+                  <div className="mt-4 space-y-4 font-body-sm text-body-sm text-on-surface-variant">
+                    <p>{p.architecture.deepDive}</p>
+                    <ul className="space-y-1">
+                      {p.architecture.nodes.map((n) => (
+                        <li key={n.id}>
+                          <b className="text-on-surface">{n.label}</b>: {n.role}
+                        </li>
+                      ))}
+                    </ul>
+                    {p.architecture.tradeOffs.map((t) => (
+                      <div key={t.decision} className="bg-surface-container-low rounded p-4">
+                        <p className="font-semibold text-on-surface">{t.decision}</p>
+                        <p className="mt-1">{t.rationale}</p>
+                        <p className="mt-1 italic">Trade-off: {t.compromise}</p>
+                      </div>
+                    ))}
+                    {p.architecture.benchmarks && (
+                      <div className="grid grid-cols-3 gap-3">
+                        {p.architecture.benchmarks.map((b) => (
+                          <div key={b.label} className="bg-surface-container-low rounded p-3">
+                            <span className="block font-label-code text-label-code uppercase">{b.label}</span>
+                            <span className="block font-semibold text-primary mt-1">{b.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </details>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 pt-6">
+                <a
+                  href={p.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-inverse-surface text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[18px]">terminal</span>
+                  View on GitHub
+                </a>
+                {p.projectUrl && p.projectUrl !== '#' && (
+                  <a
+                    href={p.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-surface-container transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                    Architecture Docs
+                  </a>
+                )}
               </div>
             </article>
           ))}
