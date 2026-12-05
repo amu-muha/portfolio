@@ -3,12 +3,12 @@ import type { NextConfig } from "next";
 const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
-    style-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' blob: data: https:;
     font-src 'self' data: https:;
     object-src 'none';
     base-uri 'self';
-    form-action 'self';
+    form-action 'self' https://formspree.io;
     frame-ancestors 'none';
     upgrade-insecure-requests;
 `.replace(/\s{2,}/g, " ").trim();
