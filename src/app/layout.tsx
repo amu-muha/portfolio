@@ -1,54 +1,24 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const desc = 'Aymen Muhammed, Information Systems student at Addis Ababa University. Backend development with Go, Node.js and PostgreSQL, plus practical cybersecurity.';
 export const metadata: Metadata = {
-  title: 'Aymen Muhammed Seid — Backend Software Engineer & Cybersecurity Practitioner',
-  description:
-    'Personal engineering portfolio of Aymen Muhammed Seid. Backend systems architectures, distributed offline-first sync engines, and hardened Linux infrastructure.',
-  keywords: [
-    'Aymen Muhammed Seid',
-    'Backend Engineer',
-    'Cybersecurity',
-    'Go',
-    'Node.js',
-    'PostgreSQL',
-    'Addis Ababa University',
-    'Distributed Systems',
-  ],
-  authors: [{ name: 'Aymen Muhammed Seid' }],
-  creator: 'Aymen Muhammed Seid',
+  title: 'Aymen Muhammed | Backend Developer',
+  description: desc,
   metadataBase: new URL('https://aymenmuhammed.vercel.app'),
-  openGraph: {
-    title: 'Aymen Muhammed Seid — Backend Software Engineer & Cybersecurity Practitioner',
-    description:
-      'Backend systems architectures, distributed offline-first sync engines, and hardened Linux infrastructure.',
-    url: 'https://aymenmuhammed.vercel.app',
-    siteName: 'Aymen Muhammed Portfolio',
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Aymen Muhammed Seid — Backend Software Engineer',
-    description:
-      'Resilient backend architectures, offline-first distributed sync engines, and hardened Linux infrastructure.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  openGraph: { title: 'Aymen Muhammed | Backend Developer', description: desc, type: 'website' },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="antialiased bg-[#0B1315] text-[#F2EFE9]">
-        {children}
-      </body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+      </head>
+      <body className="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">{children}</body>
     </html>
   );
 }
