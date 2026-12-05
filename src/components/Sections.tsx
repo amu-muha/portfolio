@@ -4,7 +4,6 @@ import { useRef, useState } from 'react';
 import { PORTFOLIO_DATA as D } from '../data/portfolio';
 
 const wrap = 'w-full max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16';
-const chip = 'px-3 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-code text-label-code';
 const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary group';
 const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-surface-container';
 
@@ -534,42 +533,211 @@ export function CurrentlyExploring() {
 }
 
 export function Contact() {
-  const p = D.personal, input = 'w-full rounded bg-surface-container-low px-4 py-3 font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary';
-  const rows = [[Mail, p.email, p.socials.email], [Github, 'github.com/amu-muha', p.socials.github], [Linkedin, 'LinkedIn', p.socials.linkedin]] as const;
+  const p = D.personal;
+  const input =
+    'w-full px-4 py-3.5 bg-surface rounded text-inverse-surface font-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all';
+  const rows = [
+    { icon: 'mail', label: 'EMAIL', text: p.email, href: p.socials.email, external: false },
+    { icon: 'terminal', label: 'GITHUB', text: p.socials.github, href: p.socials.github, external: true },
+    {
+      icon: 'work',
+      label: 'LINKEDIN',
+      text: 'linkedin.com/in/aymen-muhammed-902991375',
+      href: p.socials.linkedin,
+      external: true,
+    },
+  ];
   return (
-    <section id="contact" className="w-full bg-surface-container-lowest py-24">
+    <section id="contact" className="w-full py-24 bg-surface-container-lowest">
       <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20`}>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 space-y-6">
           <Label t="CONTACT" />
           <Title t={D.contact.title} sub={D.contact.pitch} />
-          <div className="mt-8 space-y-4">
-            {rows.map(([Icon, text, href]) => (
-              <a key={text} href={href} className="flex items-center gap-3 text-on-surface hover:text-primary transition-colors"><Icon size={20} className="text-primary" /> {text}</a>
+          <div className="space-y-4 pt-4">
+            {rows.map((r) => (
+              <a
+                key={r.label}
+                href={r.href}
+                target={r.external ? '_blank' : undefined}
+                rel={r.external ? 'noopener noreferrer' : undefined}
+                className="flex items-center gap-4 py-3 border-b border-outline-variant/20 hover:border-primary transition-colors group"
+              >
+                <div className="w-8 h-8 flex items-center justify-center text-primary group-hover:text-primary-container transition-colors">
+                  <span className="material-symbols-outlined text-[20px]">{r.icon}</span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-label-code text-label-code text-on-surface-variant uppercase">
+                    {r.label}
+                  </span>
+                  <span className="font-label-technical text-label-technical text-inverse-surface font-semibold truncate block">
+                    {r.text}
+                  </span>
+                </div>
+              </a>
             ))}
-            <p className="flex items-center gap-3 text-on-surface-variant"><MapPin size={20} className="text-primary" /> {D.contact.base}</p>
+            <div className="flex items-center gap-4 py-3">
+              <div className="w-8 h-8 flex items-center justify-center text-primary">
+                <span className="material-symbols-outlined text-[20px]">location_on</span>
+              </div>
+              <div className="min-w-0">
+                <span className="block font-label-code text-label-code text-on-surface-variant uppercase">BASE</span>
+                <span className="font-label-technical text-label-technical text-inverse-surface font-semibold truncate block">
+                  {D.contact.base}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
+
         {/* Create a form at formspree.io and replace YOUR_FORM_ID */}
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="lg:col-span-7 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input name="name" required placeholder="Your name" aria-label="Your name" className={input} />
-            <input name="email" type="email" required placeholder="Your email" aria-label="Your email" className={input} />
-          </div>
-          <input name="subject" placeholder="Subject" aria-label="Subject" className={input} />
-          <textarea name="message" required rows={6} placeholder="Write your message here..." aria-label="Message" className={input} />
-          <button type="submit" className={btnA}>Send Message <ExternalLink size={16} /></button>
-        </form>
+        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 rounded">
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="space-y-6">
+            <div className="space-y-2">
+              <label
+                htmlFor="name"
+                className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-medium block"
+              >
+                Your Name
+              </label>
+              <input id="name" name="name" required placeholder="e.g. Elena Rostova" className={input} />
+            </div>
+            <div className="space-y-2">
+              <label
+                htmlFor="email"
+                className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-medium block"
+              >
+                Your Email Address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="e.g. elena@systems.org"
+                className={input}
+              />
+            </div>
+            <div className="space-y-2">
+              <label
+                htmlFor="subject"
+                className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-medium block"
+              >
+                Subject
+              </label>
+              <input id="subject" name="subject" placeholder="Backend work opportunity" className={input} />
+            </div>
+            <div className="space-y-2">
+              <label
+                htmlFor="message"
+                className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-medium block"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={5}
+                placeholder="Write your message here..."
+                className={`${input} resize-y`}
+              />
+            </div>
+            <div className="pt-2">
+              <button
+                type="submit"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary shadow-sm hover:shadow-md group"
+              >
+                <span>Send Message</span>
+                <span className="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">
+                  send
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );
 }
 
 export function Footer() {
+  const p = D.personal;
+  const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'];
   return (
-    <footer className="border-t border-outline-variant/30 py-8">
-      <div className={`${wrap} flex flex-col sm:flex-row justify-between gap-2 font-label-code text-label-code text-on-surface-variant`}>
-        <p>© 2026 {D.personal.fullName}</p>
-        <p>{D.personal.location}</p>
+    <footer className="w-full bg-surface-container-low border-t border-outline-variant/30 py-16">
+      <div className={wrap}>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-outline-variant/20">
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-sm text-xs font-bold tracking-tight select-none">
+                AM
+              </div>
+              <span className="font-headline-sm text-headline-sm text-on-surface">{p.fullName}</span>
+            </div>
+            <p className="font-body-md text-body-md text-on-surface-variant max-w-md leading-relaxed">
+              {p.headline}
+            </p>
+            <div className="flex items-center gap-2 pt-2">
+              <span className="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse" />
+              <span className="font-label-technical text-label-technical text-tertiary uppercase tracking-wider">
+                {p.statusText}
+              </span>
+            </div>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <div className="font-label-technical text-label-technical text-on-surface uppercase tracking-wider font-semibold">
+              Navigation
+            </div>
+            <ul className="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
+              {navLinks.map((l) => (
+                <li key={l}>
+                  <a href={`#${l.toLowerCase()}`} className="hover:text-primary transition-colors">
+                    {l}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 space-y-4">
+            <div className="font-label-technical text-label-technical text-on-surface uppercase tracking-wider font-semibold">
+              Links
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={p.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+              >
+                <span className="material-symbols-outlined text-[16px]">terminal</span>
+                GitHub
+              </a>
+              <a
+                href={p.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+              >
+                <span className="material-symbols-outlined text-[16px]">work</span>
+                LinkedIn
+              </a>
+              <a
+                href={p.socials.email}
+                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+              >
+                <span className="material-symbols-outlined text-[16px]">alternate_email</span>
+                Email
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-label-code text-label-code text-on-surface-variant">
+          <p>© 2026 {p.fullName}.</p>
+          <p>{p.location}</p>
+        </div>
       </div>
     </footer>
   );
