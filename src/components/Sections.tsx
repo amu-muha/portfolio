@@ -1,23 +1,25 @@
-import { ArrowRight, Download, Github, Linkedin, Mail, MapPin, ExternalLink } from 'lucide-react';
+'use client';
+
+import { useRef, useState } from 'react';
 import { PORTFOLIO_DATA as D } from '../data/portfolio';
 
 const wrap = 'w-full max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16';
 const chip = 'px-3 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-code text-label-code';
-const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary transition-colors';
-const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-surface-container transition-colors';
+const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary group';
+const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-surface-container';
 
 function Label({ t }: { t: string }) {
   return (
     <div className="flex items-center gap-3">
       <span className="font-label-technical text-label-code uppercase tracking-widest text-primary font-bold">{t}</span>
-      <span className="h-px w-12 bg-primary/30" />
+      <span className="h-[1px] w-12 bg-primary/30" />
     </div>
   );
 }
 function Title({ t, sub }: { t: string; sub?: string }) {
   return (
     <>
-      <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-inverse-surface tracking-tight mt-1">{t}</h2>
+      <h2 className="font-headline-lg text-headline-lg text-inverse-surface tracking-tight leading-tight mt-1">{t}</h2>
       {sub && <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-3">{sub}</p>}
     </>
   );
@@ -29,21 +31,40 @@ export function Hero() {
     <section id="home" className={`${wrap} pt-8 pb-20 lg:pt-14 lg:pb-32`}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-7 flex flex-col items-start">
-          <Label t="HELLO, I'M" />
-          <h1 className="font-display-xl text-display-xl-mobile lg:text-display-xl text-inverse-surface mt-4">{p.name}</h1>
-          <p className="font-headline-sm md:font-headline-md text-headline-sm md:text-headline-md text-primary mt-3 font-semibold">{p.role}</p>
+          <div className="flex items-center gap-3">
+            <span className="font-label-technical text-label-technical tracking-widest uppercase text-primary font-semibold">HELLO, I&apos;M</span>
+            <span className="inline-block w-8 h-[1px] bg-primary/40" />
+          </div>
+          <h1 className="font-headline-lg text-headline-lg lg:text-display-xl lg:leading-[1.08] text-inverse-surface tracking-tight mt-4 select-none font-bold">
+            {p.name}
+          </h1>
+          <p className="font-headline-sm md:font-headline-md text-headline-sm md:text-headline-md text-primary mt-3 font-semibold tracking-tight leading-tight">
+            {p.role}
+          </p>
           <div className="inline-flex items-center gap-2.5 bg-surface-container-low px-3.5 py-1.5 rounded-full mt-6">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary-container" />
             </span>
-            <span className="font-label-code text-label-code text-on-surface uppercase tracking-wider font-medium">{p.statusText}</span>
+            <span className="font-label-technical text-label-code text-on-surface uppercase tracking-wider font-medium">
+              {p.statusText}
+            </span>
           </div>
-          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-6">{p.bio}</p>
-          <div className="flex flex-wrap items-center gap-4 mt-8">
-            <a href="#projects" className={btnA}>Explore My Work <ArrowRight size={18} /></a>
-            <a href="#contact" className={btnB}>Get In Touch</a>
-            <a href={p.cvPath} download className={btnB}><Download size={18} /> Download CV</a>
+          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed mt-6">
+            {p.bio}
+          </p>
+          <div className="flex flex-wrap items-center gap-4 mt-8 pt-2">
+            <a href="#projects" className={btnA}>
+              <span>Explore My Work</span>
+              <span className="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+            </a>
+            <a href="#contact" className={btnB}>
+              <span>Get In Touch</span>
+            </a>
+            <a href={p.cvPath} download className={btnB}>
+              <span className="material-symbols-outlined text-[18px]">download</span>
+              <span>Download CV</span>
+            </a>
           </div>
           <div className="grid grid-cols-3 gap-6 pt-12 mt-10 w-full max-w-xl">
             {[['DOMAIN', 'Backend & Security'], ['ACADEMIA', 'Info Systems, AAU'], ['BASE', 'Addis Ababa, ET']].map(([k, v]) => (
@@ -54,9 +75,11 @@ export function Hero() {
             ))}
           </div>
         </div>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 relative">
           {/* Replace the box below with: <img src="/photo.jpg" alt="Aymen Muhammed" className="w-full aspect-[4/5] max-w-md mx-auto object-cover rounded" /> (put photo.jpg in /public) */}
-          <div className="w-full aspect-[4/5] max-w-md mx-auto bg-surface-container-low flex items-center justify-center font-label-technical text-label-technical text-on-surface-variant">Your photo goes here</div>
+          <div className="w-full aspect-[4/5] max-w-md mx-auto bg-surface-container-low rounded flex items-center justify-center font-label-technical text-label-technical text-on-surface-variant">
+            Your photo goes here
+          </div>
         </div>
       </div>
     </section>
@@ -68,21 +91,57 @@ export function About() {
   return (
     <section id="about" className="w-full bg-surface-container-lowest py-24">
       <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start`}>
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-6 space-y-6">
           <Label t={a.badge} />
           <Title t="More About Me" />
           <p className="font-headline-sm text-headline-sm text-primary font-medium">{a.subheadline}</p>
-          <div className="space-y-4 font-body-lg text-body-lg text-on-surface-variant">
-            {a.journeyText.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          <div className="space-y-4 pt-2 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            {a.journeyText.map((t) => (
+              <p key={t.slice(0, 20)}>{t}</p>
+            ))}
+          </div>
+          <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {a.pillars.map((pillar) => (
+              <div key={pillar.title} className="pt-4 border-t border-outline-variant/30">
+                <span className={`material-symbols-outlined ${pillar.accent} text-[24px]`}>{pillar.icon}</span>
+                <p className="font-headline-sm text-headline-sm text-inverse-surface font-semibold mt-2">{pillar.title}</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          {a.liveMetrics.map((m) => (
-            <div key={m.label} className="bg-surface-container-low rounded p-6">
-              <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{m.label}</span>
-              <span className="block font-headline-sm text-headline-sm text-primary mt-2">{m.value}</span>
+
+        <div className="lg:col-span-6 flex flex-col space-y-6">
+          <div className="border-t border-b border-outline-variant/30 py-4 space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+              <span className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-semibold flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary text-[18px]">account_tree</span>
+                What I Work With
+              </span>
             </div>
-          ))}
+            {a.blueprint.map((item, idx) => (
+              <div
+                key={item.code}
+                className={`py-3 ${idx < a.blueprint.length - 1 ? 'border-b border-outline-variant/20' : ''}`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`font-label-code text-label-code ${item.accent} font-bold`}>{item.code}</span>
+                  <span className="font-label-code text-xs text-on-surface-variant">{item.tags}</span>
+                </div>
+                <p className="font-body-sm text-body-sm text-inverse-surface font-medium mt-1">{item.title}</p>
+                <p className="font-body-sm text-on-surface-variant text-xs mt-0.5">{item.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {a.liveMetrics.map((m) => (
+              <div key={m.label} className="bg-surface-container-low rounded p-5">
+                <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{m.label}</span>
+                <span className="block font-headline-sm text-headline-sm text-primary mt-1.5">{m.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
