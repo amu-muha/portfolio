@@ -1,0 +1,246 @@
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin, ExternalLink } from 'lucide-react';
+import { PORTFOLIO_DATA as D } from '../data/portfolio';
+
+const wrap = 'w-full max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16';
+const chip = 'px-3 py-1 rounded bg-surface-container-low text-on-surface-variant font-label-code text-label-code';
+const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary transition-colors';
+const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-surface-container transition-colors';
+
+function Label({ t }: { t: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="font-label-technical text-label-code uppercase tracking-widest text-primary font-bold">{t}</span>
+      <span className="h-px w-12 bg-primary/30" />
+    </div>
+  );
+}
+function Title({ t, sub }: { t: string; sub?: string }) {
+  return (
+    <>
+      <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-inverse-surface tracking-tight mt-1">{t}</h2>
+      {sub && <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-3">{sub}</p>}
+    </>
+  );
+}
+
+export function Hero() {
+  const p = D.personal;
+  return (
+    <section id="home" className={`${wrap} pt-8 pb-20 lg:pt-14 lg:pb-32`}>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="lg:col-span-7 flex flex-col items-start">
+          <Label t="HELLO, I'M" />
+          <h1 className="font-display-xl text-display-xl-mobile lg:text-display-xl text-inverse-surface mt-4">{p.name}</h1>
+          <p className="font-headline-sm md:font-headline-md text-headline-sm md:text-headline-md text-primary mt-3 font-semibold">{p.role}</p>
+          <div className="inline-flex items-center gap-2.5 bg-surface-container-low px-3.5 py-1.5 rounded-full mt-6">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary-container" />
+            </span>
+            <span className="font-label-code text-label-code text-on-surface uppercase tracking-wider font-medium">{p.statusText}</span>
+          </div>
+          <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-6">{p.bio}</p>
+          <div className="flex flex-wrap items-center gap-4 mt-8">
+            <a href="#projects" className={btnA}>Explore My Work <ArrowRight size={18} /></a>
+            <a href="#contact" className={btnB}>Get In Touch</a>
+            <a href={p.cvPath} download className={btnB}><Download size={18} /> Download CV</a>
+          </div>
+          <div className="grid grid-cols-3 gap-6 pt-12 mt-10 w-full max-w-xl">
+            {[['DOMAIN', 'Backend & Security'], ['ACADEMIA', 'Info Systems, AAU'], ['BASE', 'Addis Ababa, ET']].map(([k, v]) => (
+              <div key={k}>
+                <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{k}</span>
+                <span className="font-label-technical text-label-technical text-inverse-surface font-semibold mt-1 block">{v}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="lg:col-span-5">
+          {/* Replace the box below with: <img src="/photo.jpg" alt="Aymen Muhammed" className="w-full aspect-[4/5] max-w-md mx-auto object-cover rounded" /> (put photo.jpg in /public) */}
+          <div className="w-full aspect-[4/5] max-w-md mx-auto bg-surface-container-low flex items-center justify-center font-label-technical text-label-technical text-on-surface-variant">Your photo goes here</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function About() {
+  const a = D.about;
+  return (
+    <section id="about" className="w-full bg-surface-container-lowest py-24">
+      <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start`}>
+        <div className="lg:col-span-7 space-y-6">
+          <Label t={a.badge} />
+          <Title t="More About Me" />
+          <p className="font-headline-sm text-headline-sm text-primary font-medium">{a.subheadline}</p>
+          <div className="space-y-4 font-body-lg text-body-lg text-on-surface-variant">
+            {a.journeyText.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          </div>
+        </div>
+        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          {a.liveMetrics.map((m) => (
+            <div key={m.label} className="bg-surface-container-low rounded p-6">
+              <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{m.label}</span>
+              <span className="block font-headline-sm text-headline-sm text-primary mt-2">{m.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Skills() {
+  const s = D.skills;
+  return (
+    <section id="skills" className={`${wrap} py-24`}>
+      <Label t={s.badge} />
+      <Title t={s.title} sub={s.subtitle} />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+        {s.categories.map((c) => (
+          <div key={c.id} className="bg-surface-container-lowest border border-outline-variant/40 rounded p-6">
+            <h3 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">{c.label}</h3>
+            <div className="flex flex-wrap gap-2 mt-4">{c.skills.map((k) => <span key={k.name} className={chip}>{k.name}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="w-full bg-surface-container-lowest py-24">
+      <div className={wrap}>
+        <Label t="PROJECTS" />
+        <Title t="Selected Work" sub="Each project includes the architecture and the trade-offs behind my decisions." />
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-12">
+          {D.projects.map((p) => (
+            <article key={p.index} className="bg-surface border border-outline-variant/40 rounded p-8 flex flex-col">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{p.index} // {p.category}</span>
+                <span className="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-code text-label-code">{p.status}</span>
+              </div>
+              <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-4">{p.title}</h3>
+              <p className="font-label-technical text-label-technical text-primary mt-1">{p.subtitle}</p>
+              <p className="font-body-md text-body-md text-on-surface-variant mt-4">{p.summary}</p>
+              <ul className="list-disc pl-5 mt-4 space-y-1.5 font-body-sm text-body-sm text-on-surface-variant">
+                {p.highlights.slice(0, 3).map((h) => <li key={h}>{h}</li>)}
+              </ul>
+              <div className="flex flex-wrap gap-2 mt-5">{p.stack.map((t) => <span key={t} className={chip}>{t}</span>)}</div>
+              <details className="mt-6">
+                <summary className="cursor-pointer font-label-technical text-label-technical uppercase tracking-wider text-primary">Architecture &amp; trade-offs</summary>
+                <div className="mt-4 space-y-4 font-body-sm text-body-sm text-on-surface-variant">
+                  <p>{p.architecture.deepDive}</p>
+                  <ul className="space-y-1">{p.architecture.nodes.map((n) => <li key={n.id}><b className="text-on-surface">{n.label}</b>: {n.role}</li>)}</ul>
+                  {p.architecture.tradeOffs.map((t) => (
+                    <div key={t.decision} className="bg-surface-container-low rounded p-4">
+                      <p className="font-semibold text-on-surface">{t.decision}</p>
+                      <p className="mt-1">{t.rationale}</p>
+                      <p className="mt-1 italic">Trade-off: {t.compromise}</p>
+                    </div>
+                  ))}
+                  {p.architecture.benchmarks && (
+                    <div className="grid grid-cols-3 gap-3">
+                      {p.architecture.benchmarks.map((b) => (
+                        <div key={b.label} className="bg-surface-container-low rounded p-3">
+                          <span className="block font-label-code text-label-code uppercase">{b.label}</span>
+                          <span className="block font-semibold text-primary mt-1">{b.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+              <div className="mt-auto pt-6">
+                <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnB}><Github size={18} /> Source Code</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Experience() {
+  const e = D.cv.education, lab = D.securityLab;
+  return (
+    <section id="experience" className={`${wrap} py-24`}>
+      <Label t="EDUCATION & ACHIEVEMENTS" />
+      <Title t="Background" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12">
+        <div className="lg:col-span-5 bg-surface-container-low rounded p-8">
+          <span className="font-label-code text-label-code text-primary uppercase tracking-wider">2023 — 2028 (Expected)</span>
+          <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-3">{e.degree}</h3>
+          <p className="font-label-technical text-label-technical text-on-surface-variant mt-1">{e.institution}</p>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-4">{e.focus}</p>
+        </div>
+        <div className="lg:col-span-7 space-y-6">
+          {D.cv.honors.map((h) => (
+            <div key={h.title} className="border-l-2 border-primary pl-6">
+              <span className="font-label-code text-label-code text-primary uppercase tracking-wider">{h.date} · {h.badge}</span>
+              <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-1">{h.title}</h3>
+              <p className="font-label-technical text-label-technical text-on-surface-variant">{h.issuer}</p>
+              <p className="font-body-md text-body-md text-on-surface-variant mt-2">{h.details}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-20">{lab.title}</h3>
+      <p className="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">{lab.subtitle}</p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+        {[lab.offensiveDefensive, lab.algorithmsSystems].map((g) => (
+          <div key={g.title} className="bg-surface-container-lowest border border-outline-variant/40 rounded p-6">
+            <h4 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">{g.title}</h4>
+            <p className="font-body-sm text-body-sm text-on-surface-variant mt-2">{g.description}</p>
+            <ul className="mt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+              {g.topics.map((t) => <li key={t.label}><b className="text-on-surface">{t.label}.</b> {t.details}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  const p = D.personal, input = 'w-full rounded bg-surface-container-low px-4 py-3 font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary';
+  const rows = [[Mail, p.email, p.socials.email], [Github, 'github.com/amu-muha', p.socials.github], [Linkedin, 'LinkedIn', p.socials.linkedin]] as const;
+  return (
+    <section id="contact" className="w-full bg-surface-container-lowest py-24">
+      <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20`}>
+        <div className="lg:col-span-5">
+          <Label t="CONTACT" />
+          <Title t={D.contact.title} sub={D.contact.pitch} />
+          <div className="mt-8 space-y-4">
+            {rows.map(([Icon, text, href]) => (
+              <a key={text} href={href} className="flex items-center gap-3 text-on-surface hover:text-primary transition-colors"><Icon size={20} className="text-primary" /> {text}</a>
+            ))}
+            <p className="flex items-center gap-3 text-on-surface-variant"><MapPin size={20} className="text-primary" /> {D.contact.base}</p>
+          </div>
+        </div>
+        {/* Create a form at formspree.io and replace YOUR_FORM_ID */}
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="lg:col-span-7 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input name="name" required placeholder="Your name" aria-label="Your name" className={input} />
+            <input name="email" type="email" required placeholder="Your email" aria-label="Your email" className={input} />
+          </div>
+          <input name="subject" placeholder="Subject" aria-label="Subject" className={input} />
+          <textarea name="message" required rows={6} placeholder="Write your message here..." aria-label="Message" className={input} />
+          <button type="submit" className={btnA}>Send Message <ExternalLink size={16} /></button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="border-t border-outline-variant/30 py-8">
+      <div className={`${wrap} flex flex-col sm:flex-row justify-between gap-2 font-label-code text-label-code text-on-surface-variant`}>
+        <p>© 2026 {D.personal.fullName}</p>
+        <p>{D.personal.location}</p>
+      </div>
+    </footer>
+  );
+}
