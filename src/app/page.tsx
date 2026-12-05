@@ -1,31 +1,14 @@
-'use client';
+import Header from '../components/Header';
+import { Hero, About, Skills, Projects, Experience, Contact, Footer } from '../components/Sections';
 
-import React from 'react';
-import { FloatingNav } from '@/components/FloatingNav';
-import { HeroSection } from '@/components/HeroSection';
-import { AboutSection } from '@/components/AboutSection';
-import { SkillsSection } from '@/components/SkillsSection';
-import { ProjectsSection } from '@/components/ProjectsSection';
-import { ContactSection } from '@/components/ContactSection';
-import { FooterSection } from '@/components/FooterSection';
-
-export default function HomePage() {
+export default function Page() {
   return (
-    <div className="min-h-screen bg-[#0B1315] text-[#F2EFE9] selection:bg-mint/30 selection:text-mint-bright">
-      {/* Floating Glass Pill Navigation */}
-      <FloatingNav />
-
-      {/* Main Sections */}
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ContactSection />
+    <>
+      <Header />
+      <main className="pt-20">
+        <Hero /><About /><Skills /><Projects /><Experience /><Contact />
       </main>
-
-      {/* 3-Column Footer */}
-      <FooterSection />
-    </div>
+      <Footer />
+    </>
   );
 }
