@@ -1,33 +1,119 @@
 'use client';
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+
+import { useEffect, useState } from 'react';
 
 const links = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const scrollPos = window.scrollY + 120;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        setActive('contact');
+        return;
+      }
+      for (const l of links) {
+        const id = l.toLowerCase();
+        const el = document.getElementById(id);
+        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+          setActive(id);
+          break;
+        }
+      }
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <header
+      id="main-header"
+      className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/90 shadow-sm border-primary/10'
+          : 'bg-surface/80 border-outline-variant/30'
+      }`}
+    >
       <div className="w-full max-w-[1720px] mx-auto px-6 md:px-12 lg:px-16 h-20 flex items-center justify-between gap-6">
-        <a href="#home" className="font-headline-sm text-headline-sm text-on-surface tracking-tight hover:text-primary transition-colors">
-          aymen<span className="text-primary">.</span>
-        </a>
-        <nav className="hidden xl:flex items-center gap-8">
-          {links.map((l) => (
-            <a key={l} href={`#${l.toLowerCase()}`} className="py-2 font-label-technical text-label-technical uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">{l}</a>
-          ))}
+        <div className="flex items-center gap-3.5 shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-sm text-sm font-bold tracking-tight select-none">
+            AM
+          </div>
+          <a href="#home" className="flex flex-col text-left group">
+            <span className="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none group-hover:text-primary transition-colors">
+              Aymen Muhammed
+            </span>
+            <span className="font-label-technical text-label-code text-on-surface-variant uppercase tracking-widest mt-1">
+              Backend · Security · DevOps
+            </span>
+          </a>
+        </div>
+
+        <nav className="hidden xl:flex items-center gap-8 relative" aria-label="Primary">
+          {links.map((l) => {
+            const id = l.toLowerCase();
+            const isActive = active === id;
+            return (
+              <a
+                key={l}
+                href={`#${id}`}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-2 font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 ${
+                  isActive
+                    ? 'text-primary font-bold'
+                    : 'text-on-surface-variant hover:text-on-surface font-medium'
+                }`}
+              >
+                {l}
+                <span
+                  className={`absolute -bottom-1 left-0 w-full h-[2px] bg-primary rounded-full transition-all duration-300 ${
+                    isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
-        <div className="flex items-center gap-3">
-          <a href="#contact" className="hidden sm:inline-flex px-5 py-2.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary transition-colors">Let&apos;s Talk</a>
-          <button aria-label="Toggle menu" onClick={() => setOpen(!open)} className="xl:hidden w-10 h-10 rounded bg-surface-container-low flex items-center justify-center text-inverse-surface">
-            {open ? <X size={20} /> : <Menu size={20} />}
+
+        <div className="flex items-center gap-4 shrink-0">
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical tracking-wide uppercase transition-all duration-200 hover:bg-primary"
+          >
+            Let&apos;s Talk
+          </a>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setOpen(!open)}
+            className="xl:hidden w-10 h-10 rounded bg-surface-container-low flex items-center justify-center text-inverse-surface"
+          >
+            <span className="material-symbols-outlined">{open ? 'close' : 'menu'}</span>
           </button>
         </div>
       </div>
+
       {open && (
-        <nav className="xl:hidden border-t border-outline-variant/30 bg-surface px-6 py-4 font-label-technical text-label-technical uppercase tracking-wider">
+        <nav
+          aria-label="Mobile"
+          className="xl:hidden border-t border-outline-variant/30 bg-surface px-6 py-4 font-label-technical text-label-technical uppercase tracking-wider"
+        >
           {links.map((l) => (
-            <a key={l} onClick={() => setOpen(false)} href={`#${l.toLowerCase()}`} className="block py-2 text-on-surface-variant hover:text-primary">{l}</a>
+            <a
+              key={l}
+              onClick={() => setOpen(false)}
+              href={`#${l.toLowerCase()}`}
+              className="block py-2 text-on-surface-variant hover:text-primary"
+            >
+              {l}
+            </a>
           ))}
         </nav>
       )}
