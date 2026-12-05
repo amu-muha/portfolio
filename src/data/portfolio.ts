@@ -78,6 +78,50 @@ export const PORTFOLIO_DATA = {
       { label: "INFRASTRUCTURE", value: "Hardened Linux", color: "#38BDF8" },
       { label: "TRANSACTION INTEGRITY", value: "Strict ACID", color: "#A78BFA" },
     ],
+    pillars: [
+      {
+        icon: "verified_user",
+        accent: "text-primary",
+        title: "Security Mindset",
+        description: "Thinking about how systems can fail and how to protect them.",
+      },
+      {
+        icon: "deployed_code",
+        accent: "text-tertiary",
+        title: "Hands-on Backend",
+        description: "Building APIs and databases to learn how real systems work.",
+      },
+    ],
+    blueprint: [
+      {
+        code: "04 // BACKEND",
+        accent: "text-primary",
+        tags: "Go · Node.js · REST · JWT",
+        title: "Go and Node.js Backends",
+        description: "REST APIs with authentication, middleware, and request validation.",
+      },
+      {
+        code: "03 // CONTAINERS",
+        accent: "text-secondary",
+        tags: "Docker · Compose · Nginx",
+        title: "Containers & Deployment",
+        description: "Packaging services with Docker and running them with Compose.",
+      },
+      {
+        code: "02 // DATABASES",
+        accent: "text-tertiary",
+        tags: "PostgreSQL · Redis · SQLite",
+        title: "Relational Databases & Migrations",
+        description: "Designing schemas and managing changes with Goose and Prisma migrations.",
+      },
+      {
+        code: "01 // NETWORK SECURITY",
+        accent: "text-error",
+        tags: "Linux · Suricata · OWASP Top 10",
+        title: "Security Fundamentals",
+        description: "Web application security, Linux hardening, and network security basics.",
+      },
+    ],
   },
 
   skills: {
@@ -407,6 +451,24 @@ export const PORTFOLIO_DATA = {
       location: "Addis Ababa, Ethiopia",
       focus: "Distributed Systems, Database Systems, Network & Operating System Security, Algorithms & Data Structures",
     },
+    timeline: [
+      {
+        institution: "Addis Ababa University",
+        period: "2023 — 2028 (Expected)",
+        role: "Bachelor of Science in Information Systems",
+        description: "Coursework in database management, networking, distributed systems, and software engineering.",
+        tags: ["Systems Architecture", "Database Management", "Network Admin", "Software Engineering"],
+        accent: "primary" as const,
+      },
+      {
+        institution: "INSA Summer Camp Training Program",
+        period: "Summer 2026",
+        role: "5th Batch Development Stream · Addis Ababa Science and Technology University",
+        description: "Participated in an intensive summer training program covering software development, cybersecurity, network security, and technical problem-solving.",
+        tags: ["Cybersecurity Labs", "Network Security", "Vulnerability Analysis", "Applied Problem Solving"],
+        accent: "secondary" as const,
+      },
+    ],
     honors: [
       {
         title: "1st Place Hackathon Winner",
@@ -485,4 +547,55 @@ export const PORTFOLIO_DATA = {
       ],
     },
   },
+
+  currentlyLearning: [
+    {
+      index: "01",
+      icon: "security",
+      accent: "text-tertiary-fixed",
+      hoverBorder: "hover:border-tertiary-fixed",
+      title: "Cybersecurity & PenTesting",
+      description: "Learning how attacks work so I can build safer applications.",
+    },
+    {
+      index: "02",
+      icon: "terminal",
+      accent: "text-secondary-fixed",
+      hoverBorder: "hover:border-secondary-fixed",
+      title: "DevOps Engineering",
+      description: "Practicing CI/CD pipelines and automated deployment.",
+    },
+    {
+      index: "03",
+      icon: "cloud",
+      accent: "text-primary-fixed",
+      hoverBorder: "hover:border-primary-fixed",
+      title: "Backend Engineering",
+      description: "Building larger APIs with Go, PostgreSQL, and clean project structure.",
+    },
+    {
+      index: "04",
+      icon: "layers",
+      accent: "text-tertiary-fixed",
+      hoverBorder: "hover:border-tertiary-fixed",
+      title: "Docker & Deployment",
+      description: "Going deeper into Docker and reproducible deployments.",
+    },
+    {
+      index: "05",
+      icon: "memory",
+      accent: "text-secondary-fixed",
+      hoverBorder: "hover:border-secondary-fixed",
+      title: "System Administration",
+      description: "Getting more comfortable with Linux, services, and permissions.",
+    },
+    {
+      index: "06",
+      icon: "lan",
+      accent: "text-primary-fixed",
+      hoverBorder: "hover:border-primary-fixed",
+      title: "Network Security",
+      description: "Understanding how networks work and how they are protected.",
+    },
+  ],
 };
