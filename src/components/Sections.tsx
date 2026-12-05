@@ -371,41 +371,163 @@ export function Projects() {
 }
 
 export function Experience() {
-  const e = D.cv.education, lab = D.securityLab;
+  const lab = D.securityLab;
   return (
-    <section id="experience" className={`${wrap} py-24`}>
-      <Label t="EDUCATION & ACHIEVEMENTS" />
-      <Title t="Background" />
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12">
-        <div className="lg:col-span-5 bg-surface-container-low rounded p-8">
-          <span className="font-label-code text-label-code text-primary uppercase tracking-wider">2023 — 2028 (Expected)</span>
-          <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-3">{e.degree}</h3>
-          <p className="font-label-technical text-label-technical text-on-surface-variant mt-1">{e.institution}</p>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-4">{e.focus}</p>
+    <section id="experience" className="w-full py-24 bg-surface">
+      <div className={wrap}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          <div className="lg:col-span-4">
+            <Label t="EXPERIENCE & EDUCATION" />
+            <Title t="Experience & Education" />
+            <p className="font-body-md text-body-md text-on-surface-variant mt-4 leading-relaxed">
+              My education, training, and engineering honors so far.
+            </p>
+            <div className="mt-8 pt-5 border-t border-outline-variant/30 space-y-2">
+              <div className="font-label-code text-label-code text-primary font-bold">FOCUS DIRECTION</div>
+              <div className="font-headline-sm text-headline-sm text-inverse-surface font-semibold">Backend Development</div>
+              <div className="font-body-sm text-body-sm text-on-surface-variant">
+                Building APIs and databases, with a security-aware approach.
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 flex flex-col">
+            {D.cv.timeline.map((item) => {
+              const isPrimary = item.accent === 'primary';
+              return (
+                <div
+                  key={item.institution}
+                  className="relative pl-8 md:pl-10 pb-12 border-l border-outline-variant/30"
+                >
+                  <div
+                    className={`absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ${
+                      isPrimary ? 'bg-primary ring-primary-fixed' : 'bg-secondary ring-secondary-fixed'
+                    }`}
+                  />
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2">
+                    <h3 className="font-headline-sm text-headline-sm text-inverse-surface font-semibold tracking-tight leading-snug">
+                      {item.institution}
+                    </h3>
+                    <span
+                      className={`font-label-code text-label-code bg-surface-container-low px-3 py-1 rounded-full font-medium inline-block w-fit ${
+                        isPrimary ? 'text-primary' : 'text-secondary'
+                      }`}
+                    >
+                      {item.period}
+                    </span>
+                  </div>
+                  <p
+                    className={`font-body-md text-body-md font-semibold tracking-wide ${
+                      isPrimary ? 'text-primary' : 'text-secondary'
+                    }`}
+                  >
+                    {item.role}
+                  </p>
+                  <p className="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">
+                    {item.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-4">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-label-code text-xs px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant font-medium"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {D.cv.honors.map((h, idx) => (
+              <div
+                key={h.title}
+                className={`relative pl-8 md:pl-10 border-l border-outline-variant/30 ${
+                  idx < D.cv.honors.length - 1 ? 'pb-12' : ''
+                }`}
+              >
+                <div className="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-tertiary ring-4 ring-tertiary-fixed" />
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-2">
+                  <h3 className="font-headline-sm text-headline-sm text-inverse-surface font-semibold tracking-tight leading-snug">
+                    {h.title}
+                  </h3>
+                  <span className="font-label-code text-label-code text-tertiary bg-surface-container-low px-3 py-1 rounded-full font-medium inline-block w-fit">
+                    {h.date} · {h.badge}
+                  </span>
+                </div>
+                <p className="font-body-md text-body-md text-tertiary font-semibold tracking-wide">{h.issuer}</p>
+                <p className="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">{h.details}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="lg:col-span-7 space-y-6">
-          {D.cv.honors.map((h) => (
-            <div key={h.title} className="border-l-2 border-primary pl-6">
-              <span className="font-label-code text-label-code text-primary uppercase tracking-wider">{h.date} · {h.badge}</span>
-              <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-1">{h.title}</h3>
-              <p className="font-label-technical text-label-technical text-on-surface-variant">{h.issuer}</p>
-              <p className="font-body-md text-body-md text-on-surface-variant mt-2">{h.details}</p>
+
+        <div className="mt-20 pt-12 border-t border-outline-variant/30">
+          <h3 className="font-headline-md text-headline-md text-inverse-surface">{lab.title}</h3>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">{lab.subtitle}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+            {[lab.offensiveDefensive, lab.algorithmsSystems].map((g) => (
+              <div key={g.title} className="border-t border-outline-variant/30 pt-6">
+                <h4 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">
+                  {g.title}
+                </h4>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-2">{g.description}</p>
+                <ul className="mt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+                  {g.topics.map((t) => (
+                    <li key={t.label}>
+                      <b className="text-on-surface">{t.label}.</b> {t.details}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CurrentlyExploring() {
+  return (
+    <section className="w-full bg-inverse-surface text-inverse-on-surface py-24 relative overflow-hidden">
+      <div className="absolute -right-40 -top-40 w-96 h-96 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
+      <div className="absolute -left-40 -bottom-40 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none" />
+      <div className={`${wrap} relative z-10`}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14">
+          <div>
+            <span className="font-label-technical text-label-code uppercase tracking-widest text-tertiary-fixed font-bold">
+              CURRENTLY LEARNING
+            </span>
+            <h2 className="font-headline-lg text-headline-lg text-on-primary tracking-tight leading-tight mt-2">
+              What I&apos;m Learning
+            </h2>
+            <p className="font-body-lg text-body-lg text-surface-variant mt-2 max-w-xl">
+              Topics I&apos;m studying to grow as a backend developer.
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/10 backdrop-blur-md text-tertiary-fixed font-label-code text-label-code">
+            <span className="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping" />
+            <span>IN PROGRESS</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {D.currentlyLearning.map((item) => (
+            <div
+              key={item.index}
+              className={`pt-6 border-t border-outline-variant/20 ${item.hoverBorder} transition-colors`}
+            >
+              <div className="flex items-center justify-between">
+                <span className={`material-symbols-outlined ${item.accent} text-[24px]`}>{item.icon}</span>
+                <span className="font-label-code text-xs text-surface-variant">{item.index}</span>
+              </div>
+              <h3 className="font-headline-sm text-headline-sm text-on-primary font-semibold mt-4">{item.title}</h3>
+              <p className="font-body-sm text-body-sm text-surface-variant mt-2 leading-relaxed">{item.description}</p>
             </div>
           ))}
         </div>
-      </div>
-      <h3 className="font-headline-sm text-headline-sm text-inverse-surface mt-20">{lab.title}</h3>
-      <p className="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">{lab.subtitle}</p>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-        {[lab.offensiveDefensive, lab.algorithmsSystems].map((g) => (
-          <div key={g.title} className="bg-surface-container-lowest border border-outline-variant/40 rounded p-6">
-            <h4 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">{g.title}</h4>
-            <p className="font-body-sm text-body-sm text-on-surface-variant mt-2">{g.description}</p>
-            <ul className="mt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
-              {g.topics.map((t) => <li key={t.label}><b className="text-on-surface">{t.label}.</b> {t.details}</li>)}
-            </ul>
-          </div>
-        ))}
       </div>
     </section>
   );
