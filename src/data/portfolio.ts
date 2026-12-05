@@ -39,19 +39,19 @@ export const PORTFOLIO_DATA = {
     fullName: "Aymen Muhammed Seid",
     handle: "aymen.",
     accentLetter: ".",
-    role: "Backend Systems Engineer · API Architecture · Cybersecurity",
-    headline: "Architecting resilient backend systems and secure infrastructure with engineering precision.",
+    role: "Backend Developer · API Design · Cybersecurity",
+    headline: "Building reliable backend systems and secure infrastructure.",
     location: "Addis Ababa, Ethiopia",
     timezone: "UTC+3",
     statusBadge: "AVAILABLE FOR BACKEND & SECURITY ROLES",
-    statusText: "Available for Backend & Security Roles",
+    statusText: "Open to Backend Work",
     bio: "I design and build resilient backend architectures, offline-first distributed sync engines, and hardened Linux infrastructure. Focused on Go, Node.js, Java, PostgreSQL, and offensive/defensive web security.",
     email: "arebumuha77@gmail.com",
     cvFilename: "Aymen_Muhammed_Seid_CV.pdf",
     cvPath: "/Aymen_Muhammed_Seid_CV.pdf",
     socials: {
       github: "https://github.com/amu-muha",
-      linkedin: "https://linkedin.com/in/aymen-muhammed",
+      linkedin: "https://www.linkedin.com/in/aymen-muhammed-902991375/",
       email: "mailto:arebumuha77@gmail.com",
     },
     typewriterRoles: [
@@ -83,7 +83,7 @@ export const PORTFOLIO_DATA = {
   skills: {
     badge: "SKILLS",
     title: "My Skills.",
-    subtitle: "Production-level experience engineering scalable backend architectures, databases, and secure Linux environments.",
+    subtitle: "Backend frameworks, databases, and security tools I work with.",
     categories: [
       {
         id: "languages",
@@ -396,7 +396,7 @@ export const PORTFOLIO_DATA = {
 
   contact: {
     title: "Let's Start a Conversation",
-    pitch: "Whether you have an engineering internship, a complex backend system to architect, or a security-focused project, I am ready to contribute.",
+    pitch: "Whether you have a backend role, a system that needs building, or a security-focused project, I would love to hear from you.",
     base: "Addis Ababa, Ethiopia (UTC+3)",
   },
 
