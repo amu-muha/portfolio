@@ -1,10 +1,10 @@
 # Aymen Muhammed Seid
 
-Backend Systems Engineer & Cybersecurity Practitioner based in Addis Ababa, Ethiopia.  
+Backend Developer & Cybersecurity Practitioner based in Addis Ababa, Ethiopia.  
 B.Sc. in Information Systems at Addis Ababa University (AAU).
 
 - **GitHub:** [@amu-muha](https://github.com/amu-muha)
-- **LinkedIn:** [/in/aymen-muhammed](https://linkedin.com/in/aymen-muhammed)
+- **LinkedIn:** [aymen-muhammed-902991375](https://www.linkedin.com/in/aymen-muhammed-902991375/)
 - **Email:** arebumuha77@gmail.com
 - **Website:** [aymenmuhammed.vercel.app](https://aymenmuhammed.vercel.app)
 
@@ -12,80 +12,77 @@ B.Sc. in Information Systems at Addis Ababa University (AAU).
 
 ## About Me
 
-I focus on backend systems architecture, API design, and web/infrastructure security. Most of my work centers around building services that remain reliable under real-world constraints—network volatility, high concurrency, and low latency requirements.
+I design and build resilient backend architectures, offline-first distributed sync engines, and hardened Linux infrastructure. Engineering software in Addis Ababa gives me a practical perspective on real-world infrastructure constraints—network volatility, latency spikes, and transient power drops—so I build systems that assume failure by default.
 
-Engineering software in Addis Ababa gives me a practical perspective on infrastructure. When connectivity drops or bandwidth fluctuates, a backend cannot simply throw a generic 500 or assume uninterrupted cloud round-trips. That environment drove my interest in offline-first architectures, distributed sync protocols with idempotent batch reconciliation, local mutation queuing, and hardened Linux infrastructure.
-
-On the security side, I practice both offensive analysis (vulnerability research on PortSwigger Web Security Academy, OWASP Juice Shop, and Burp Suite traffic inspection) and defensive hardening (Suricata IDS rule authoring on Ubuntu Linux, kernel tuning, and isolated container environments).
+On the security side, I practice both offensive analysis (OWASP Top 10 vulnerability research on PortSwigger Web Security Academy and OWASP Juice Shop, Burp Suite traffic inspection) and defensive hardening (Suricata IDS rule authoring on Ubuntu Linux, kernel tuning, and non-root container isolation).
 
 ### Core Technical Focus
 
-- **Languages:** Go, TypeScript, JavaScript (ES6+), Java, C++, Python, SQL
-- **Backend & Data:** Node.js (Fastify, Express), Go (Chi, Fiber), PostgreSQL, PostGIS, Redis, SQLite, Prisma, GORM
-- **Systems & Security:** Ubuntu Linux, Docker, Nginx, Suricata IDS, Burp Suite, OWASP Top 10, Git
-- **Foundations:** Relational data modeling, connection pool tuning (pgx), spatial indexing (GiST), information retrieval (BSBI / TF-IDF), and algorithmic problem solving
+- **Languages:** Go, TypeScript, JavaScript (ES6+), Java, Dart, C++, Python, SQL
+- **Backend & Frameworks:** Node.js (Fastify, Express), Go (Chi, Fiber), Flutter, React, Next.js
+- **Databases & Caching:** PostgreSQL, PostGIS, Redis, SQLite, Prisma, GORM, IndexedDB
+- **Security & DevOps:** Ubuntu Linux, Docker, Nginx, Suricata IDS, Burp Suite, OWASP Top 10, Git, OpenAPI/Swagger
 
 ---
 
-## Projects Featured in the Portfolio
+## Featured Projects
 
-The projects showcased in this repository highlight specific architectural decisions and trade-offs:
+The portfolio showcases four systems with expandable **Architecture & trade-offs** breakdowns (system nodes, decision vs. rationale vs. compromise, and benchmarks):
 
 1. **Go E-Commerce Backend API** ([Source](https://github.com/amu-muha/go-ecommerce-api))
-   - REST API built in Go using Chi and native `pgx/v5` connection pooling.
-   - Database migrations managed deterministically with Goose inside isolated transactions.
-   - Redis cache-aside invalidation for product catalog reads, structured Zap logging, and RFC 7807 problem details.
+   - High-throughput REST commerce backend in Go using Chi and native `pgx/v5` connection pooling.
+   - Deterministic schema evolution with Goose migrations, Redis cache-aside invalidation, Zap structured logging, and OpenAPI 3.0 docs.
 
 2. **Veridix — AI Content Moderation Gateway** ([Source](https://github.com/amu-muha/veridix))
-   - Low-latency moderation microservice built on Fastify and TypeScript.
-   - Multi-layer defense against prompt injection and boundary escape attacks prior to LLM evaluation.
-   - Token-bucket rate limiting, structured schema classification via Gemini, and append-only Prisma audit logging.
+   - Low-latency Fastify + TypeScript moderation microservice with multi-stage prompt-injection sanitization.
+   - Token-bucket rate limiting, structured JSON safety classification via Gemini, and append-only Prisma audit logging.
 
-3. **AmpShare — P2P EV Charging Platform** ([Source](https://github.com/m3sudx/AmpShare))
-   - Peer-to-peer EV charging platform addressing charger discovery hurdles in Addis Ababa.
-   - PostGIS spatial indexing (`ST_DWithin`, GiST) for radial charger discovery within sub-5ms lookup windows.
-   - Bidirectional WebSocket telemetry (Socket.IO) for streaming live kilowatt-hour charging sessions and a strict charging finite state machine.
+3. **AmpShare — P2P EV Charging Marketplace** ([Source](https://github.com/m3sudx/AmpShare))
+   - Peer-to-peer EV charging platform for Addis Ababa with PostGIS spatial indexing (`ST_DWithin`, GiST) for sub-5ms charger discovery.
+   - Real-time bidirectional Socket.IO telemetry, finite-state-machine session lifecycle, and Docker Compose orchestration.
 
-4. **Habeshan REMS — Offline-First Attendance & Sync Engine** ([Source](https://github.com/amu-muha/habeshan-rems))
-   - Designed for low/intermittent connectivity campus environments.
-   - Client-side IndexedDB mutation queues (Dexie.js), SHA-256 device fingerprinting, and client-generated UUIDv4 idempotency tokens.
-   - Idempotent Go (Fiber) backend reconciliation with conflict resolution, vector clocks, and air-gapped JSON disaster recovery exports.
+4. **Habeshan REMS — Offline-First Sync Engine** ([Source](https://github.com/amu-muha/habeshan-rems))
+   - Fault-tolerant attendance and sync engine using IndexedDB (`Dexie.js`) offline mutation queues, SHA-256 device fingerprinting, and UUIDv4 idempotency keys.
+   - Go (Fiber) batch reconciliation with vector-clock conflict resolution and air-gapped JSON backup/restore.
 
 ---
 
-## About This Portfolio
+## Experience, Education & Security Lab
 
-I built this portfolio to present technical work cleanly without the typical boxed-card templates that dominate developer websites.
+- **Addis Ababa University (2023 — 2028 Expected):** B.Sc. in Information Systems — Systems Architecture, Database Management, Network Administration, Software Engineering.
+- **INSA Summer Camp Training Program (Summer 2026):** 5th Batch Development Stream at Addis Ababa Science and Technology University — Cybersecurity Labs, Network Security, Vulnerability Analysis, Applied Problem Solving.
+- **1st Place Hackathon Winner — IDEEZA Cohort 7 (2024):** Invited for Hardware & AI Development.
+- **Cybersecurity Training Track Graduate — Frontier Tech Leaders Programme (2024):** Supported by UNDP, UN Technology Bank, and ICPSD.
+- **Cybersecurity & Systems Engineering Lab:** Hands-on offensive/defensive web & network security, plus a Vector Space Model search engine (BSBI, TF-IDF, Cosine Similarity) and C++ algorithmic problem solving.
 
-### Design Choices
+---
 
-- **Editorial Tabular Layout:** Rather than repetitive cards, projects and lab work are laid out in high-density tabular rows separated by 1px hairline dividers (`#1E2028` dark / `#E4E4E7` light).
-- **Slide-Over Architecture Drawer:** Clicking any project row opens a slide-over panel containing custom inline SVG data-flow diagrams, system performance metrics, and detailed engineering trade-offs (Decision vs. Rationale vs. Compromise).
-- **Embedded Terminal (`~` or `Ctrl+K`):** A lightweight CLI modal with built-in commands (`whoami`, `projects`, `cv`, `security`, `contact`, `clear`) and history navigation.
-- **Strictly Static Edge Output:** Built using Next.js (App Router) without server-side API routes, databases, or runtime backend dependencies. Everything compiles down to static HTML/JS for zero-latency Vercel Edge delivery.
-- **Security Headers:** Enforced via `next.config.ts` (strict CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`).
+## Portfolio Architecture & Design
+
+- **Tech Stack:** Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS.
+- **Editorial Light Design:** Surface palette (`#fbf8ff` / `#ffffff` / `#f4f2ff`) with `#2346d5` primary accents, Syne display headings, Plus Jakarta Sans body copy, JetBrains Mono technical labels, and Material Symbols icons.
+- **Sections:** Sticky glassmorphic `Header` with scrollspy, `Hero` with CV download (`public/Aymen_Muhammed_Seid_CV.pdf`), `About` with technical blueprint stack & live metrics, `Skills` 4-column editorial matrix, `Projects` horizontal snap carousel with `01 / 04` controls, `Experience` architectural timeline & security lab, dark `Currently Learning` grid, `Contact` Formspree form, and 3-column `Footer`.
+- **Static & Hardened:** Static Next.js build (`npm run build`) with security headers (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) configured in `next.config.ts`.
 
 ---
 
 ## Running Locally
 
-Clone and run the project locally:
-
 ```bash
 # Clone the repository
 git clone https://github.com/amu-muha/portfolio.git
-cd portfolio
+cd Portfolio
 
 # Install dependencies
 npm install
 
-# Run the dev server
+# Run the development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To verify the production build:
+To build and run the production server:
 
 ```bash
 npm run build
