@@ -88,60 +88,127 @@ export function Hero() {
 
 export function About() {
   const a = D.about;
+  const [tab, setTab] = useState<'story' | 'stack'>('story');
+  const [expandedStory, setExpandedStory] = useState(false);
+  const [activeStack, setActiveStack] = useState<string>(a.blueprint[0]?.code ?? '');
+
   return (
     <section id="about" className="w-full bg-surface-container-lowest py-24">
       <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start`}>
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-7 space-y-6">
           <Label t={a.badge} />
           <Title t="More About Me" />
           <p className="font-headline-sm text-headline-sm text-primary font-medium">{a.subheadline}</p>
-          <div className="space-y-4 pt-2 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-            {a.journeyText.map((t) => (
-              <p key={t.slice(0, 20)}>{t}</p>
-            ))}
+
+          {/* Interactive Tab Switcher: My Story vs What I Work With */}
+          <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-surface-container-low border border-outline-variant/40">
+            <button
+              type="button"
+              onClick={() => setTab('story')}
+              className={`px-5 py-2 rounded-full font-label-technical text-label-code uppercase tracking-wider transition-all duration-200 ${
+                tab === 'story'
+                  ? 'bg-primary-container text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              My Story
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('stack')}
+              className={`px-5 py-2 rounded-full font-label-technical text-label-code uppercase tracking-wider transition-all duration-200 ${
+                tab === 'stack'
+                  ? 'bg-primary-container text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              What I Work With
+            </button>
           </div>
-          <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          {tab === 'story' ? (
+            <div className="space-y-4 pt-1">
+              <div className="space-y-4 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                <p>{a.journeyText[0]}</p>
+                {expandedStory &&
+                  a.journeyText.slice(1).map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+              </div>
+              {a.journeyText.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setExpandedStory(!expandedStory)}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-surface-container-low border border-outline-variant/40 text-primary font-label-technical text-label-code uppercase tracking-wider hover:bg-surface-container hover:border-primary/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+                >
+                  <span>{expandedStory ? 'Show Less' : 'Read Full Story'}</span>
+                  <span className="material-symbols-outlined text-[18px]">
+                    {expandedStory ? 'expand_less' : 'expand_more'}
+                  </span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="border-t border-b border-outline-variant/30 divide-y divide-outline-variant/20">
+              {a.blueprint.map((item) => {
+                const isOpen = activeStack === item.code;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setActiveStack(isOpen ? '' : item.code)}
+                    className="w-full text-left py-4 group focus:outline-none"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <span className={`font-label-code text-label-code ${item.accent} font-bold`}>
+                        {item.code}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-label-code text-xs text-on-surface-variant">{item.tags}</span>
+                        <span className="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">
+                          {isOpen ? 'expand_less' : 'expand_more'}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="font-body-sm text-body-sm text-inverse-surface font-medium mt-1 group-hover:text-primary transition-colors">
+                      {item.title}
+                    </p>
+                    {isOpen && (
+                      <p className="font-body-sm text-on-surface-variant text-xs mt-1.5 leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {a.pillars.map((pillar) => (
               <div key={pillar.title} className="pt-4 border-t border-outline-variant/30">
                 <span className={`material-symbols-outlined ${pillar.accent} text-[24px]`}>{pillar.icon}</span>
-                <p className="font-headline-sm text-headline-sm text-inverse-surface font-semibold mt-2">{pillar.title}</p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">{pillar.description}</p>
+                <p className="font-headline-sm text-headline-sm text-inverse-surface font-semibold mt-2">
+                  {pillar.title}
+                </p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-6 flex flex-col space-y-6">
-          <div className="border-t border-b border-outline-variant/30 py-4 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
-              <span className="font-label-technical text-label-technical uppercase tracking-wider text-inverse-surface font-semibold flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[18px]">account_tree</span>
-                What I Work With
+        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          {a.liveMetrics.map((m) => (
+            <div
+              key={m.label}
+              className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">
+                {m.label}
               </span>
+              <span className="block font-headline-sm text-headline-sm text-primary mt-2">{m.value}</span>
             </div>
-            {a.blueprint.map((item, idx) => (
-              <div
-                key={item.code}
-                className={`py-3 ${idx < a.blueprint.length - 1 ? 'border-b border-outline-variant/20' : ''}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`font-label-code text-label-code ${item.accent} font-bold`}>{item.code}</span>
-                  <span className="font-label-code text-xs text-on-surface-variant">{item.tags}</span>
-                </div>
-                <p className="font-body-sm text-body-sm text-inverse-surface font-medium mt-1">{item.title}</p>
-                <p className="font-body-sm text-on-surface-variant text-xs mt-0.5">{item.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            {a.liveMetrics.map((m) => (
-              <div key={m.label} className="bg-surface-container-low rounded p-5">
-                <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{m.label}</span>
-                <span className="block font-headline-sm text-headline-sm text-primary mt-1.5">{m.value}</span>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>
