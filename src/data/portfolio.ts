@@ -339,6 +339,8 @@ export const PORTFOLIO_DATA = {
       stack: ["Next.js", "Node.js", "Express", "Socket.IO", "PostgreSQL + PostGIS", "Docker"],
       githubUrl: "https://github.com/m3sudx/AmpShare",
       projectUrl: "https://github.com/m3sudx/AmpShare#readme",
+      liveUrl: "https://amp-share-ivory.vercel.app/",
+      image: "/projects/ampshare.png",
       architecture: {
         nodes: [
           { id: "driver", label: "EV Driver App", role: "Search, Reserve & Monitor Session", type: "client" },
