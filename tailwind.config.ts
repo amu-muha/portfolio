@@ -72,13 +72,13 @@ const config: Config = {
   },
   "fontFamily": {
     "display-xl-mobile": [
-      "Syne"
+      "Space Grotesk"
     ],
     "headline-md": [
-      "Syne"
+      "Space Grotesk"
     ],
     "headline-lg-mobile": [
-      "Syne"
+      "Space Grotesk"
     ],
     "label-code": [
       "JetBrains Mono"
@@ -90,10 +90,10 @@ const config: Config = {
       "Plus Jakarta Sans"
     ],
     "display-xl": [
-      "Syne"
+      "Space Grotesk"
     ],
     "headline-lg": [
-      "Syne"
+      "Space Grotesk"
     ],
     "body-md": [
       "Plus Jakarta Sans"
