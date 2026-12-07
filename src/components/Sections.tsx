@@ -620,6 +620,7 @@ export function Contact() {
     { label: 'GitHub', href: p.socials.github, external: true, icon: <GitHubIcon /> },
     { label: 'Email', href: p.socials.email, external: false, icon: <span role="img" aria-hidden="true">✉️</span> },
     { label: 'LinkedIn', href: p.socials.linkedin, external: true, icon: <LinkedInIcon /> },
+    { label: 'Phone', href: p.socials.phone, external: false, icon: <span role="img" aria-hidden="true">📞</span> },
   ];
   return (
     <section id="contact" className="w-full py-24 bg-surface-container-lowest">
@@ -792,6 +793,14 @@ export function Footer() {
                 className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
               >
                 <span role="img" aria-hidden="true">✉️</span>
+              </a>
+              <a
+                href={p.socials.phone}
+                aria-label="Phone"
+                title="Phone"
+                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
+              >
+                <span role="img" aria-hidden="true">📞</span>
               </a>
             </div>
           </div>
