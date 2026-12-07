@@ -65,7 +65,7 @@ export function Hero() {
               <span>Download CV</span>
             </a>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-12 mt-10 w-full max-w-2xl">
+          <div className="flex flex-wrap items-start gap-x-10 gap-y-6 pt-12 mt-10 w-full">
             {[
               ['EXPERIENCE', '2 Years'],
               ['DOMAIN', 'Backend & Security'],
@@ -74,7 +74,7 @@ export function Hero() {
             ].map(([k, v]) => (
               <div key={k}>
                 <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{k}</span>
-                <span className="font-label-technical text-label-technical text-inverse-surface font-semibold mt-1 block">{v}</span>
+                <span className="font-label-technical text-label-technical text-inverse-surface font-semibold mt-1 block whitespace-nowrap">{v}</span>
               </div>
             ))}
           </div>
