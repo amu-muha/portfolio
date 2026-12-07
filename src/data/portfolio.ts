@@ -47,12 +47,14 @@ export const PORTFOLIO_DATA = {
     statusText: "Open to Backend Work",
     bio: "I design and build resilient backend architectures, offline-first distributed sync engines, and hardened Linux infrastructure. Focused on Go, Node.js, Java, PostgreSQL, and offensive/defensive web security.",
     email: "arebumuha77@gmail.com",
+    phone: "+251977207747",
     cvFilename: "Aymen_Muhammed_Seid_CV.pdf",
     cvPath: "/Aymen_Muhammed_Seid_CV.pdf",
     socials: {
       github: "https://github.com/amu-muha",
       linkedin: "https://www.linkedin.com/in/aymen-muhammed-902991375/",
       email: "mailto:arebumuha77@gmail.com",
+      phone: "tel:+251977207747",
     },
     typewriterRoles: [
       "resilient backend systems",
