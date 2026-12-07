@@ -2,6 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --surface: #fbf8ff;
+  --surface-bright: #fbf8ff;
+  --surface-dim: #d5d7ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f4f2ff;
+  --surface-container: #edecff;
+  --surface-container-high: #e6e6ff;
+  --surface-container-highest: #dfe0ff;
+  --surface-variant: #dfe0ff;
+
+  --on-surface: #0f154b;
+  --on-surface-variant: #444655;
+  --on-background: #0f154b;
+  --inverse-surface: #252b60;
+  --inverse-on-surface: #f1efff;
+
+  --primary: #2346d5;
+  --primary-container: #4361ee;
+  --on-primary: #ffffff;
+  --primary-fixed: #dee1ff;
+  --on-primary-fixed: #001159;
+
+  --secondary: #5f4dba;
+  --secondary-fixed: #e5deff;
+  --tertiary: #005f76;
+  --tertiary-container: #007995;
+  --tertiary-fixed: #b7eaff;
+  --tertiary-fixed-dim: #5bd5fc;
+
+  --outline: #747686;
+  --outline-variant: #c4c5d7;
+  --error: #ba1a1a;
+
+  --name-glow-a: rgba(35, 70, 213, 0.35);
+  --name-glow-b: rgba(91, 213, 252, 0.45);
+}
+
+html.dark {
+  --surface: #090d1f;
+  --surface-bright: #111735;
+  --surface-dim: #060916;
+  --surface-container-lowest: #0e142c;
+  --surface-container-low: #151c3b;
+  --surface-container: #1b244a;
+  --surface-container-high: #232d59;
+  --surface-container-highest: #2b376b;
+  --surface-variant: #c7d0ff;
+
+  --on-surface: #eef1ff;
+  --on-surface-variant: #a6b0d6;
+  --on-background: #eef1ff;
+  --inverse-surface: #e7ecff;
+  --inverse-on-surface: #0c1229;
+
+  --primary: #7c96ff;
+  --primary-container: #4f6ef7;
+  --on-primary: #ffffff;
+  --primary-fixed: #1e2a66;
+  --on-primary-fixed: #dee1ff;
+
+  --secondary: #b4a3ff;
+  --secondary-fixed: #2b225c;
+  --tertiary: #5bd5fc;
+  --tertiary-container: #22b8e6;
+  --tertiary-fixed: #7ce3ff;
+  --tertiary-fixed-dim: #5bd5fc;
+
+  --outline: #6c77a6;
+  --outline-variant: #2c3766;
+  --error: #ff897d;
+
+  --name-glow-a: rgba(124, 150, 255, 0.65);
+  --name-glow-b: rgba(91, 213, 252, 0.6);
+}
+
 @layer base {
   html,
   body {
@@ -10,6 +86,7 @@
   }
   body {
     overscroll-behavior: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
   main > :first-child {
     margin-top: 0 !important;
@@ -22,12 +99,31 @@
   }
 }
 
+@keyframes nameAppearGlow {
+  0%,
+  100% {
+    opacity: 0.25;
+    text-shadow: 0 0 6px var(--name-glow-a);
+    filter: brightness(0.95);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 22px var(--name-glow-a), 0 0 42px var(--name-glow-b);
+    filter: brightness(1.08);
+  }
+}
+
+.animate-name-glow {
+  animation: nameAppearGlow 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-ping,
-  .animate-pulse {
+  .animate-pulse,
+  .animate-name-glow {
     animation: none !important;
   }
 }
