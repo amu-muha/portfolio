@@ -4,8 +4,8 @@ import { useRef, useState } from 'react';
 import { PORTFOLIO_DATA as D } from '../data/portfolio';
 
 const wrap = 'w-full max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16';
-const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary group';
-const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-surface-container';
+const btnA = 'inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:scale-95 group';
+const btnB = 'inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-surface-container-low border border-outline-variant/40 text-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-surface-container hover:border-primary/50 hover:-translate-y-0.5 hover:shadow-md active:scale-95';
 
 function Label({ t }: { t: string }) {
   return (
@@ -34,7 +34,7 @@ export function Hero() {
             <span className="font-label-technical text-label-technical tracking-widest uppercase text-primary font-semibold">HELLO, I&apos;M</span>
             <span className="inline-block w-8 h-[1px] bg-primary/40" />
           </div>
-          <h1 className="font-headline-lg text-headline-lg lg:text-display-xl lg:leading-[1.08] text-inverse-surface tracking-tight mt-4 select-none font-bold">
+          <h1 className="font-headline-lg text-headline-lg lg:text-display-xl lg:leading-[1.08] text-inverse-surface tracking-tight mt-4 select-none font-bold animate-name-glow">
             {p.name}
           </h1>
           <p className="font-headline-sm md:font-headline-md text-headline-sm md:text-headline-md text-primary mt-3 font-semibold tracking-tight leading-tight">
@@ -255,7 +255,7 @@ export function Projects() {
               type="button"
               onClick={() => scrollBySlide(-1)}
               aria-label="Previous project"
-              className="w-10 h-10 rounded bg-surface-container-low text-inverse-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/40 text-inverse-surface hover:bg-primary hover:text-on-primary hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center transition-all duration-200"
             >
               <span className="material-symbols-outlined text-[20px]">arrow_back</span>
             </button>
@@ -263,7 +263,7 @@ export function Projects() {
               type="button"
               onClick={() => scrollBySlide(1)}
               aria-label="Next project"
-              className="w-10 h-10 rounded bg-surface-container-low text-inverse-surface hover:bg-primary hover:text-on-primary flex items-center justify-center transition-colors"
+              className="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/40 text-inverse-surface hover:bg-primary hover:text-on-primary hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center transition-all duration-200"
             >
               <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
             </button>
@@ -344,7 +344,7 @@ export function Projects() {
                   href={p.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-inverse-surface text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:scale-95 transition-all duration-200"
                 >
                   <span className="material-symbols-outlined text-[18px]">terminal</span>
                   View on GitHub
@@ -354,7 +354,7 @@ export function Projects() {
                     href={p.projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface-container-low text-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-surface-container transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface-container-low border border-outline-variant/40 text-primary font-label-technical text-label-technical uppercase tracking-wider hover:bg-surface-container hover:border-primary/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
                   >
                     <span className="material-symbols-outlined text-[18px]">open_in_new</span>
                     Architecture Docs
@@ -490,7 +490,7 @@ export function Experience() {
 
 export function CurrentlyExploring() {
   return (
-    <section className="w-full bg-inverse-surface text-inverse-on-surface py-24 relative overflow-hidden">
+    <section className="w-full bg-[#252b60] dark:bg-[#0d1330] text-[#f1efff] py-24 relative overflow-hidden">
       <div className="absolute -right-40 -top-40 w-96 h-96 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
       <div className="absolute -left-40 -bottom-40 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none" />
       <div className={`${wrap} relative z-10`}>
@@ -499,14 +499,14 @@ export function CurrentlyExploring() {
             <span className="font-label-technical text-label-code uppercase tracking-widest text-tertiary-fixed font-bold">
               CURRENTLY LEARNING
             </span>
-            <h2 className="font-headline-lg text-headline-lg text-on-primary tracking-tight leading-tight mt-2">
+            <h2 className="font-headline-lg text-headline-lg text-white tracking-tight leading-tight mt-2">
               What I&apos;m Learning
             </h2>
-            <p className="font-body-lg text-body-lg text-surface-variant mt-2 max-w-xl">
+            <p className="font-body-lg text-body-lg text-[#dfe0ff] mt-2 max-w-xl">
               Topics I&apos;m studying to grow as a backend developer.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/10 backdrop-blur-md text-tertiary-fixed font-label-code text-label-code">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-tertiary-fixed font-label-code text-label-code">
             <span className="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-ping" />
             <span>IN PROGRESS</span>
           </div>
@@ -516,14 +516,14 @@ export function CurrentlyExploring() {
           {D.currentlyLearning.map((item) => (
             <div
               key={item.index}
-              className={`pt-6 border-t border-outline-variant/20 ${item.hoverBorder} transition-colors`}
+              className={`pt-6 border-t border-white/15 ${item.hoverBorder} transition-colors`}
             >
               <div className="flex items-center justify-between">
                 <span className={`material-symbols-outlined ${item.accent} text-[24px]`}>{item.icon}</span>
-                <span className="font-label-code text-xs text-surface-variant">{item.index}</span>
+                <span className="font-label-code text-xs text-[#c7d0ff]">{item.index}</span>
               </div>
-              <h3 className="font-headline-sm text-headline-sm text-on-primary font-semibold mt-4">{item.title}</h3>
-              <p className="font-body-sm text-body-sm text-surface-variant mt-2 leading-relaxed">{item.description}</p>
+              <h3 className="font-headline-sm text-headline-sm text-white font-semibold mt-4">{item.title}</h3>
+              <p className="font-body-sm text-body-sm text-[#dfe0ff] mt-2 leading-relaxed">{item.description}</p>
             </div>
           ))}
         </div>
