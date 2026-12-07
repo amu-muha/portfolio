@@ -94,14 +94,13 @@ export function About() {
 
   return (
     <section id="about" className="w-full bg-surface-container-lowest py-24">
-      <div className={`${wrap} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start`}>
-        <div className="lg:col-span-7 space-y-6">
-          <Label t={a.badge} />
-          <Title t="More About Me" />
-          <p className="font-headline-sm text-headline-sm text-primary font-medium">{a.subheadline}</p>
+      <div className={`${wrap} space-y-6`}>
+        <Label t={a.badge} />
+        <Title t="More About Me" />
+        <p className="font-headline-sm text-headline-sm text-primary font-medium">{a.subheadline}</p>
 
-          {/* Interactive Tab Switcher: My Story vs What I Work With */}
-          <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-surface-container-low border border-outline-variant/40">
+        {/* Interactive Tab Switcher: My Story vs What I Work With */}
+        <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-surface-container-low border border-outline-variant/40">
             <button
               type="button"
               onClick={() => setTab('story')}
@@ -182,31 +181,16 @@ export function About() {
             </div>
           )}
 
-          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {a.pillars.map((pillar) => (
-              <div key={pillar.title} className="pt-4 border-t border-outline-variant/30">
-                <span className={`material-symbols-outlined ${pillar.accent} text-[24px]`}>{pillar.icon}</span>
-                <p className="font-headline-sm text-headline-sm text-inverse-surface font-semibold mt-2">
-                  {pillar.title}
-                </p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          {a.liveMetrics.map((m) => (
-            <div
-              key={m.label}
-              className="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-6 hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">
-                {m.label}
-              </span>
-              <span className="block font-headline-sm text-headline-sm text-primary mt-2">{m.value}</span>
+        <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {a.pillars.map((pillar) => (
+            <div key={pillar.title} className="pt-4 border-t border-outline-variant/30">
+              <span className={`material-symbols-outlined ${pillar.accent} text-[24px]`}>{pillar.icon}</span>
+              <p className="font-headline-sm text-headline-sm text-inverse-surface font-semibold mt-2">
+                {pillar.title}
+              </p>
+              <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                {pillar.description}
+              </p>
             </div>
           ))}
         </div>
