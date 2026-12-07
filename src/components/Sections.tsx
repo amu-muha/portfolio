@@ -65,8 +65,13 @@ export function Hero() {
               <span>Download CV</span>
             </a>
           </div>
-          <div className="grid grid-cols-3 gap-6 pt-12 mt-10 w-full max-w-xl">
-            {[['DOMAIN', 'Backend & Security'], ['ACADEMIA', 'Info Systems, AAU'], ['BASE', 'Addis Ababa, ET']].map(([k, v]) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-12 mt-10 w-full max-w-2xl">
+            {[
+              ['EXPERIENCE', '2 Years'],
+              ['DOMAIN', 'Backend & Security'],
+              ['ACADEMIA', 'Info Systems, AAU'],
+              ['BASE', 'Addis Ababa, ET'],
+            ].map(([k, v]) => (
               <div key={k}>
                 <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">{k}</span>
                 <span className="font-label-technical text-label-technical text-inverse-surface font-semibold mt-1 block">{v}</span>
@@ -434,6 +439,13 @@ export function Experience() {
               My education, training, and engineering honors so far.
             </p>
             <div className="mt-8 pt-5 border-t border-outline-variant/30 space-y-2">
+              <div className="font-label-code text-label-code text-primary font-bold">EXPERIENCE</div>
+              <div className="font-headline-sm text-headline-sm text-inverse-surface font-semibold">2 Years</div>
+              <div className="font-body-sm text-body-sm text-on-surface-variant">
+                Hands-on backend engineering, APIs, databases, and security.
+              </div>
+            </div>
+            <div className="mt-6 pt-5 border-t border-outline-variant/30 space-y-2">
               <div className="font-label-code text-label-code text-primary font-bold">FOCUS DIRECTION</div>
               <div className="font-headline-sm text-headline-sm text-inverse-surface font-semibold">Backend Development</div>
               <div className="font-body-sm text-body-sm text-on-surface-variant">
