@@ -75,10 +75,11 @@ export function Hero() {
           </div>
         </div>
         <div className="lg:col-span-5 relative">
-          {/* Replace the box below with: <img src="/photo.jpg" alt="Aymen Muhammed" className="w-full aspect-[4/5] max-w-md mx-auto object-cover rounded" /> (put photo.jpg in /public) */}
-          <div className="w-full aspect-[4/5] max-w-md mx-auto bg-surface-container-low rounded flex items-center justify-center font-label-technical text-label-technical text-on-surface-variant">
-            Your photo goes here
-          </div>
+          <img
+            src="/photo.jpg"
+            alt="Aymen Muhammed"
+            className="w-full aspect-[4/5] max-w-md mx-auto object-cover object-top rounded-2xl border border-outline-variant/40 shadow-xl"
+          />
         </div>
       </div>
     </section>
