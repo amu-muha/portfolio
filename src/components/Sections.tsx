@@ -349,6 +349,35 @@ export function Projects() {
                 </div>
                 <h3 className="font-headline-md text-headline-md text-inverse-surface tracking-tight mt-4">{p.title}</h3>
                 <p className="font-label-technical text-label-technical text-primary mt-1">{p.subtitle}</p>
+                {p.image && (
+                  p.liveUrl ? (
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${p.title} live app`}
+                      className="block relative mt-4 rounded-2xl overflow-hidden border border-outline-variant/40 bg-surface-container-low group/img"
+                    >
+                      <img
+                        src={p.image}
+                        alt={`${p.title} preview`}
+                        className="w-full h-56 object-cover transition-transform duration-300 group-hover/img:scale-[1.03]"
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface/90 backdrop-blur-md border border-outline-variant/40 font-label-code text-label-code text-inverse-surface group-hover/img:text-primary group-hover/img:border-primary/50 transition-colors">
+                        <span>Live App</span>
+                        <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="mt-4 rounded-2xl overflow-hidden border border-outline-variant/40 bg-surface-container-low">
+                      <img
+                        src={p.image}
+                        alt={`${p.title} preview`}
+                        className="w-full h-56 object-cover"
+                      />
+                    </div>
+                  )
+                )}
                 <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-3">{p.summary}</p>
                 <ul className="list-disc pl-5 mt-4 space-y-1.5 font-body-sm text-body-sm text-on-surface-variant">
                   {p.highlights.slice(0, 3).map((h) => (
