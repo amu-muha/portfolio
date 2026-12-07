@@ -8,6 +8,22 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+      setDark(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('portfolio-theme', next ? 'dark' : 'light');
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,13 +53,13 @@ export default function Header() {
       id="main-header"
       className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 shadow-sm border-primary/10'
+          ? 'bg-surface/95 shadow-sm border-primary/15'
           : 'bg-surface/80 border-outline-variant/30'
       }`}
     >
       <div className="w-full max-w-[1720px] mx-auto px-6 md:px-12 lg:px-16 h-20 flex items-center justify-between gap-6">
         <div className="flex items-center gap-3.5 shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-sm text-sm font-bold tracking-tight select-none">
+          <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-sm font-bold tracking-tight select-none shadow-sm">
             AM
           </div>
           <a href="#home" className="flex flex-col text-left group">
@@ -82,10 +98,21 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/40 text-inverse-surface hover:border-primary hover:text-primary hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center justify-center"
+          >
+            <span className="material-symbols-outlined text-[20px]">
+              {dark ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary font-label-technical text-label-technical tracking-wide uppercase transition-all duration-200 hover:bg-primary"
+            className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-primary-container text-on-primary font-label-technical text-label-technical tracking-wide uppercase transition-all duration-200 hover:bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
           >
             Let&apos;s Talk
           </a>
@@ -93,7 +120,7 @@ export default function Header() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setOpen(!open)}
-            className="xl:hidden w-10 h-10 rounded bg-surface-container-low flex items-center justify-center text-inverse-surface"
+            className="xl:hidden w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-inverse-surface hover:text-primary active:scale-95 transition-all"
           >
             <span className="material-symbols-outlined">{open ? 'close' : 'menu'}</span>
           </button>
