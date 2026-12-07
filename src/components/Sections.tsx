@@ -535,17 +535,11 @@ export function CurrentlyExploring() {
 export function Contact() {
   const p = D.personal;
   const input =
-    'w-full px-4 py-3.5 bg-surface rounded text-inverse-surface font-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all';
-  const rows = [
-    { icon: 'mail', label: 'EMAIL', text: p.email, href: p.socials.email, external: false },
-    { icon: 'terminal', label: 'GITHUB', text: p.socials.github, href: p.socials.github, external: true },
-    {
-      icon: 'work',
-      label: 'LINKEDIN',
-      text: 'linkedin.com/in/aymen-muhammed-902991375',
-      href: p.socials.linkedin,
-      external: true,
-    },
+    'w-full px-4 py-3.5 bg-surface rounded-xl border border-outline-variant/40 text-inverse-surface font-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all';
+  const emojiLinks = [
+    { emoji: '🐙', label: 'GitHub', href: p.socials.github, external: true },
+    { emoji: '✉️', label: 'Email', href: p.socials.email, external: false },
+    { emoji: '💼', label: 'LinkedIn', href: p.socials.linkedin, external: true },
   ];
   return (
     <section id="contact" className="w-full py-24 bg-surface-container-lowest">
@@ -553,44 +547,32 @@ export function Contact() {
         <div className="lg:col-span-5 space-y-6">
           <Label t="CONTACT" />
           <Title t={D.contact.title} sub={D.contact.pitch} />
-          <div className="space-y-4 pt-4">
-            {rows.map((r) => (
-              <a
-                key={r.label}
-                href={r.href}
-                target={r.external ? '_blank' : undefined}
-                rel={r.external ? 'noopener noreferrer' : undefined}
-                className="flex items-center gap-4 py-3 border-b border-outline-variant/20 hover:border-primary transition-colors group"
-              >
-                <div className="w-8 h-8 flex items-center justify-center text-primary group-hover:text-primary-container transition-colors">
-                  <span className="material-symbols-outlined text-[20px]">{r.icon}</span>
-                </div>
-                <div className="min-w-0">
-                  <span className="block font-label-code text-label-code text-on-surface-variant uppercase">
-                    {r.label}
+          <div className="pt-4">
+            <span className="block font-label-code text-label-code text-on-surface-variant uppercase tracking-wider mb-4">
+              Connect via
+            </span>
+            <div className="flex items-center gap-4">
+              {emojiLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-label={item.label}
+                  title={item.label}
+                  className="w-14 h-14 rounded-full bg-surface-container-low border border-outline-variant/40 flex items-center justify-center text-2xl hover:border-primary hover:bg-primary-fixed hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all duration-200 select-none"
+                >
+                  <span role="img" aria-hidden="true">
+                    {item.emoji}
                   </span>
-                  <span className="font-label-technical text-label-technical text-inverse-surface font-semibold truncate block">
-                    {r.text}
-                  </span>
-                </div>
-              </a>
-            ))}
-            <div className="flex items-center gap-4 py-3">
-              <div className="w-8 h-8 flex items-center justify-center text-primary">
-                <span className="material-symbols-outlined text-[20px]">location_on</span>
-              </div>
-              <div className="min-w-0">
-                <span className="block font-label-code text-label-code text-on-surface-variant uppercase">BASE</span>
-                <span className="font-label-technical text-label-technical text-inverse-surface font-semibold truncate block">
-                  {D.contact.base}
-                </span>
-              </div>
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Create a form at formspree.io and replace YOUR_FORM_ID */}
-        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 rounded">
+        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 rounded-2xl">
           <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="space-y-6">
             <div className="space-y-2">
               <label
@@ -645,7 +627,7 @@ export function Contact() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary shadow-sm hover:shadow-md group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-primary-container text-on-primary font-label-technical text-label-technical uppercase tracking-wider transition-all duration-200 hover:bg-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:scale-95 group"
               >
                 <span>Send Message</span>
                 <span className="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">
@@ -704,31 +686,34 @@ export function Footer() {
             <div className="font-label-technical text-label-technical text-on-surface uppercase tracking-wider font-semibold">
               Links
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-3">
               <a
                 href={p.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+                aria-label="GitHub"
+                title="GitHub"
+                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
               >
-                <span className="material-symbols-outlined text-[16px]">terminal</span>
-                GitHub
+                <span role="img" aria-hidden="true">🐙</span>
               </a>
               <a
                 href={p.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
               >
-                <span className="material-symbols-outlined text-[16px]">work</span>
-                LinkedIn
+                <span role="img" aria-hidden="true">💼</span>
               </a>
               <a
                 href={p.socials.email}
-                className="flex items-center gap-2 px-3 py-2 rounded bg-surface border border-outline-variant/40 hover:border-primary text-on-surface-variant hover:text-on-surface font-label-technical text-label-code transition-all"
+                aria-label="Email"
+                title="Email"
+                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
               >
-                <span className="material-symbols-outlined text-[16px]">alternate_email</span>
-                Email
+                <span role="img" aria-hidden="true">✉️</span>
               </a>
             </div>
           </div>
