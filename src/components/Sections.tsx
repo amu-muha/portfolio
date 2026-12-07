@@ -541,6 +541,14 @@ function GitHubIcon() {
   );
 }
 
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6 fill-current">
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
 export function Contact() {
   const p = D.personal;
   const input =
@@ -548,7 +556,7 @@ export function Contact() {
   const socialLinks = [
     { label: 'GitHub', href: p.socials.github, external: true, icon: <GitHubIcon /> },
     { label: 'Email', href: p.socials.email, external: false, icon: <span role="img" aria-hidden="true">✉️</span> },
-    { label: 'LinkedIn', href: p.socials.linkedin, external: true, icon: <span role="img" aria-hidden="true">💼</span> },
+    { label: 'LinkedIn', href: p.socials.linkedin, external: true, icon: <LinkedInIcon /> },
   ];
   return (
     <section id="contact" className="w-full py-24 bg-surface-container-lowest">
@@ -710,9 +718,9 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center text-lg transition-all duration-200"
+                className="w-11 h-11 rounded-full bg-surface border border-outline-variant/40 text-inverse-surface hover:text-primary hover:border-primary hover:-translate-y-0.5 active:scale-95 flex items-center justify-center transition-all duration-200"
               >
-                <span role="img" aria-hidden="true">💼</span>
+                <LinkedInIcon />
               </a>
               <a
                 href={p.socials.email}
