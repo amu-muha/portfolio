@@ -30,6 +30,8 @@ export interface Project {
   cornerIcons: { name: string; brandColor: string }[];
   githubUrl: string;
   projectUrl: string;
+  liveUrl?: string;
+  image?: string;
   architecture: ProjectArchitecture;
 }
 
