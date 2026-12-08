@@ -456,7 +456,6 @@ export function Projects() {
 }
 
 export function Experience() {
-  const lab = D.securityLab;
   return (
     <section id="experience" className="w-full py-24 bg-surface">
       <div className={wrap}>
@@ -550,28 +549,6 @@ export function Experience() {
                 </div>
                 <p className="font-body-md text-body-md text-tertiary font-semibold tracking-wide">{h.issuer}</p>
                 <p className="font-body-md text-body-md text-on-surface-variant mt-3 leading-relaxed">{h.details}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-20 pt-12 border-t border-outline-variant/30">
-          <h3 className="font-headline-md text-headline-md text-inverse-surface">{lab.title}</h3>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-2 max-w-3xl">{lab.subtitle}</p>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-            {[lab.offensiveDefensive, lab.algorithmsSystems].map((g) => (
-              <div key={g.title} className="border-t border-outline-variant/30 pt-6">
-                <h4 className="font-label-technical text-label-technical text-primary uppercase tracking-widest font-bold">
-                  {g.title}
-                </h4>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-2">{g.description}</p>
-                <ul className="mt-4 space-y-3 font-body-sm text-body-sm text-on-surface-variant">
-                  {g.topics.map((t) => (
-                    <li key={t.label}>
-                      <b className="text-on-surface">{t.label}.</b> {t.details}
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
